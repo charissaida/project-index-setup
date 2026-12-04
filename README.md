@@ -14,7 +14,7 @@ Works across **Google Antigravity**, **Gemini CLI**, **Claude Code**, **OpenAI C
 
 ## What Gets Created in Target Projects
 
-- `graphify-out/` — Local AST knowledge graph (`graph.json` & `GRAPH_REPORT.md`, gitignored by default)
+- `graphify-out/` — Local AST knowledge graph (`graph.json` & `GRAPH_REPORT.md`, hidden locally via `.git/info/exclude` by default)
 - `AGENTS.md` — Concise project architecture map and graph-first navigation rules
 - `.agents/hooks.json` & `.agents/scripts/session_index_sync.py` — Antigravity `SessionStart` sync hook (when using Antigravity)
 - Optional lightweight pointers in `GEMINI.md`, `CLAUDE.md`, `.cursor/rules/project-index.mdc`, or `.github/copilot-instructions.md` when those tools are active

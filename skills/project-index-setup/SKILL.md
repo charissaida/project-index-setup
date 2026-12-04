@@ -39,7 +39,7 @@ graphify update .
 
 - Confirm `graphify-out/graph.json` and `graphify-out/GRAPH_REPORT.md` exist.
 - If bulky build/dependency folders exist (e.g. `node_modules/`, `.venv/`, `dist/`, `build/`, `vendor/`), ensure `.graphifyignore` excludes them if needed.
-- If `.git/` exists and index artifacts should stay local, add `graphify-out/` and `.graphify/` to `.gitignore` if not already ignored. If working in a shared repo where `AGENTS.md` or `.agents/` should stay personal-only, add them to `.git/info/exclude` instead.
+- If `.git/` exists, hide `graphify-out/` and `.graphify/` locally via `.git/info/exclude` by default (keeping the repository's `.gitignore` untouched unless the user requests team-wide `.gitignore` entries). In shared repos where `AGENTS.md` or `.agents/` should also stay personal-only, add them to `.git/info/exclude` as well.
 - If `.git/` exists, install universal git hooks so commits, checkouts, and merges refresh the graph automatically across all editors/agents:
   ```bash
   graphify hook install
