@@ -58,6 +58,32 @@ Open any project in your AI coding agent and ask:
 
 > "Run the `project-index-setup` skill for this project."
 
+## Updating
+
+### Installed via Skills CLI
+
+```bash
+npx skills update
+# or re-install the latest version
+npx skills add charissaida/project-index-setup -g
+```
+
+### Manual / Local Sync
+
+After pulling or editing this repository, copy the updated skill files to your agent's skills folder (replace the destination path with the one matching your tool from the table above):
+
+```bash
+# macOS / Linux (Antigravity example)
+mkdir -p ~/.gemini/config/skills/project-index-setup
+cp -r skills/project-index-setup/* ~/.gemini/config/skills/project-index-setup/
+```
+
+```powershell
+# Windows PowerShell (Antigravity example)
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.gemini\config\skills\project-index-setup" | Out-Null
+Copy-Item -Recurse -Force "skills\project-index-setup\*" "$env:USERPROFILE\.gemini\config\skills\project-index-setup\"
+```
+
 ## Repository Structure
 
 ```text

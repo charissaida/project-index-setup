@@ -85,6 +85,14 @@ If setting up for Antigravity (or `.agents/` exists / is requested):
    *(Replace `"python ..."` with `"python3 ..."` when `python3` is the system command.)*
    - **If `.agents/hooks.json` already exists**: merge `"project-index-sync"` into the existing JSON object without removing existing hooks.
 
+## Updating an Existing Setup
+
+If the project already has `graphify-out/`, `AGENTS.md`, or `.agents/hooks.json`:
+
+1. Refresh the AST graph with `graphify update .` (and check `graphify hook status` if git hooks are installed).
+2. Update only the `## Project Map & Token-Saving Rules` section in `AGENTS.md` if modules, entry points, or commands changed — preserve all other instructions.
+3. If `.agents/scripts/session_index_sync.py` exists, overwrite it with the latest [session_index_sync.py](./scripts/session_index_sync.py) and verify `.agents/hooks.json` uses the working Python executable (`python3` or `python`) without removing other hooks.
+
 ## Verification
 
 1. Confirm `graphify-out/graph.json`, `graphify-out/GRAPH_REPORT.md`, and `AGENTS.md` exist.
