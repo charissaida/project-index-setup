@@ -12,6 +12,13 @@ Works across **Google Antigravity**, **Gemini CLI**, **Claude Code**, **OpenAI C
    - Universal git hooks (`graphify hook install`) refresh the graph on `post-commit`, `post-checkout`, `post-merge`, and `post-rewrite` for every editor/agent.
    - Antigravity `SessionStart` hook (`.agents/hooks.json` + `session_index_sync.py`) syncs the graph and injects a short reminder when a new session starts.
 
+## What Gets Created in Target Projects
+
+- `graphify-out/` — Local AST knowledge graph (`graph.json` & `GRAPH_REPORT.md`, gitignored by default)
+- `AGENTS.md` — Concise project architecture map and graph-first navigation rules
+- `.agents/hooks.json` & `.agents/scripts/session_index_sync.py` — Antigravity `SessionStart` sync hook (when using Antigravity)
+- Optional lightweight pointers in `GEMINI.md`, `CLAUDE.md`, `.cursor/rules/project-index.mdc`, or `.github/copilot-instructions.md` when those tools are active
+
 ## Prerequisites
 
 - Python 3.10+
@@ -24,10 +31,14 @@ Works across **Google Antigravity**, **Gemini CLI**, **Claude Code**, **OpenAI C
 
 ## Installation
 
-### Option 1: Install via Skills CLI (after publishing to GitHub)
+### Option 1: Install via Skills CLI
 
 ```bash
-npx skills add <your-github-username>/project-index-setup -g
+# Global
+npx skills add charissaida/project-index-setup -g
+
+# Current project only
+npx skills add charissaida/project-index-setup
 ```
 
 ### Option 2: Manual Install (Copy `skills/project-index-setup`)

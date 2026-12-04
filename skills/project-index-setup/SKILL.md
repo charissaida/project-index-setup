@@ -39,7 +39,7 @@ graphify update .
 
 - Confirm `graphify-out/graph.json` and `graphify-out/GRAPH_REPORT.md` exist.
 - If bulky build/dependency folders exist (e.g. `node_modules/`, `.venv/`, `dist/`, `build/`, `vendor/`), ensure `.graphifyignore` excludes them if needed.
-- If `.git/` exists and index artifacts should stay local, add `graphify-out/` and `.graphify/` to `.gitignore` if not already ignored.
+- If `.git/` exists and index artifacts should stay local, add `graphify-out/` and `.graphify/` to `.gitignore` if not already ignored. If working in a shared repo where `AGENTS.md` or `.agents/` should stay personal-only, add them to `.git/info/exclude` instead.
 - If `.git/` exists, install universal git hooks so commits, checkouts, and merges refresh the graph automatically across all editors/agents:
   ```bash
   graphify hook install
@@ -67,8 +67,8 @@ Keep `AGENTS.md` as the single source of truth to avoid duplication, and add lig
 
 If setting up for Antigravity (or `.agents/` exists / is requested):
 
-1. Copy [session_index_sync.py](./scripts/session_index_sync.py) into `<project-root>/.agents/scripts/session_index_sync.py`.
-2. Create or merge `<project-root>/.agents/hooks.json`:
+1. Copy [session_index_sync.py](./scripts/session_index_sync.py) into `<project-root>/.agents/scripts/session_index_sync.py`. (The script also supports `--format plain` for non-Antigravity hooks or manual checks.)
+2. Detect the available Python executable on the host OS (`python3` on macOS/Linux when `python` is absent, or `python` on Windows) and create or merge `<project-root>/.agents/hooks.json`:
    ```json
    {
      "project-index-sync": {
@@ -82,14 +82,15 @@ If setting up for Antigravity (or `.agents/` exists / is requested):
      }
    }
    ```
+   *(Replace `"python ..."` with `"python3 ..."` when `python3` is the system command.)*
    - **If `.agents/hooks.json` already exists**: merge `"project-index-sync"` into the existing JSON object without removing existing hooks.
 
 ## Verification
 
 1. Confirm `graphify-out/graph.json`, `graphify-out/GRAPH_REPORT.md`, and `AGENTS.md` exist.
-2. If `.agents/hooks.json` was installed, test the hook script from `<project-root>/.agents/`:
+2. If `.agents/hooks.json` was installed, test the hook script from `<project-root>/.agents/` (works on both bash and Windows PowerShell; use `python3` if applicable):
    ```bash
-   echo '{"workspacePaths":[".."]}' | python ./scripts/session_index_sync.py
+   python -c "import json, subprocess, sys; subprocess.run([sys.executable, './scripts/session_index_sync.py'], input=json.dumps({'workspacePaths': ['..']}), text=True, check=True)"
    ```
    Verify exit code `0` and valid JSON output containing `injectSteps[0].systemMessage.systemMessage`.
 3. If git hooks were installed, check `graphify hook status`.
